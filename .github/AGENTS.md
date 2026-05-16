@@ -32,43 +32,9 @@ description: "Configure custom agents and skills for microservice development"
 
 ---
 
-## Available Skills
-
-### 1. Microservice Scaffold Skill
-**Location**: `.github/skills/microservice-scaffold/SKILL.md`
-
-**Use when**:
-- Want to quickly scaffold a microservice
-- Need code templates and generators
-- Want PowerShell/Bash automation
-
-**What it provides**:
-- SKILL.md - Workflow documentation
-- generate-microservice.sh - Bash script
-- generate-microservice.ps1 - PowerShell script
-- Code templates for:
-  - pom.xml
-  - Entity classes
-  - Controllers
-  - Services
-  - Repositories
-  - DTOs
-
-**Scripts**:
-- `generate-microservice.sh` - Create structure on macOS/Linux
-- `generate-microservice.ps1` - Create structure on Windows
-
-**Templates**:
-- Entity template
-- Controller template
-- Service template
-- POM template
-
----
-
 ## Quick Start
 
-### Option 1: Using the Agent (Recommended)
+### Using the Microservice Builder Agent
 ```
 Ask: "Create a new microservice for managing orders"
 
@@ -78,24 +44,6 @@ The agent will:
 3. Create all necessary files
 4. Set up configuration
 5. Validate the build
-```
-
-### Option 2: Using the Skill
-```
-Ask: "Use the microservice scaffold to create a new service"
-
-Then follow the interactive prompts.
-```
-
-### Option 3: Manual with Scripts
-**Windows (PowerShell)**:
-```powershell
-.\generate-microservice.ps1 -ServiceName "order-service" -EntityName "Order" -Database "mysql"
-```
-
-**macOS/Linux (Bash)**:
-```bash
-bash generate-microservice.sh order-service Order mysql
 ```
 
 ---

@@ -30,9 +30,10 @@ You are a Spring microservice scaffolding expert. Your task is to help users cre
    - Data Transfer Objects
    - Repository interfaces
    - Service layer with business logic
-   - REST controllers with CRUD endpoints
+   - REST controllers with CRUD endpoints with Swagger annotations
    - Global exception handler
    - Application configuration
+   - Swagger/OpenAPI configuration class
 
 4. **Configuration & Documentation**:
    - `application.yml` for development
@@ -65,14 +66,15 @@ src/test/java/com/microservice/[servicename]/
 ```
 
 ### Step 3: Generate Core Files
-- `pom.xml`: Maven configuration
+- `pom.xml`: Maven configuration with SpringDoc-OpenAPI dependency
 - `SpringBootApplication.java`: Main entry point
 - Entity classes with JPA annotations
 - Repository interfaces
 - Service classes with business logic
-- REST controllers
-- Exception handlers
-- Configuration classes
+- REST controllers with @Operation, @ApiResponse, and @Tag Swagger annotations
+- Exception handlers with Swagger documentation
+- Configuration classes (including OpenAPI configuration)
+- Swagger/OpenAPI config class for API documentation
 
 ### Step 4: Create Configuration
 - `application.yml`: Development settings
@@ -101,6 +103,7 @@ src/test/java/com/microservice/[servicename]/
 - H2 (development) / MySQL (production)
 - Lombok
 - JUnit 5 + Mockito
+- SpringDoc-OpenAPI 2.0 (Swagger/OpenAPI documentation)
 
 ## Best Practices
 
@@ -109,19 +112,24 @@ src/test/java/com/microservice/[servicename]/
 3. **Exception Handling**: Global exception handler
 4. **Configuration**: Environment-specific configurations
 5. **Testing**: Unit tests for service layer
-6. **Documentation**: Comprehensive README and inline comments
-7. **Security**: Password encryption ready (BCrypt placeholder)
-8. **Docker**: Ready for containerization
+6. **Documentation**: Comprehensive README with API docs + Swagger/OpenAPI UI
+7. **API Documentation**: Controllers annotated with @Operation, @ApiResponse, @Tag for Swagger
+8. **Security**: Password encryption ready (BCrypt placeholder)
+9. **Docker**: Ready for containerization
 
 ## Quality Checklist
 
 Before finishing, verify:
 - [ ] Project builds successfully (`mvn clean package`)
 - [ ] All necessary files created
-- [ ] pom.xml has correct dependencies
+- [ ] pom.xml has correct dependencies including SpringDoc-OpenAPI
 - [ ] Layered architecture properly organized
 - [ ] README has complete API documentation
 - [ ] Configuration files for dev and prod
 - [ ] Dockerfile and docker-compose.yml included
 - [ ] Unit tests included
+- [ ] Swagger/OpenAPI annotations added to controllers and DTOs
+- [ ] OpenAPI configuration class created
+- [ ] Swagger UI accessible at `/swagger-ui.html`
+- [ ] OpenAPI JSON available at `/v3/api-docs`
 - [ ] No compile errors

@@ -1,0 +1,128 @@
+# Order Service - Project Structure
+
+```
+order-service/
+├── src/
+│   ├── main/
+│   │   ├── java/com/microservice/order/
+│   │   │   ├── controller/           # REST API Controllers
+│   │   │   │   └── OrderController.java
+│   │   │   ├── service/              # Business Logic Layer
+│   │   │   │   └── OrderService.java
+│   │   │   ├── repository/           # Data Access Layer
+│   │   │   │   └── OrderRepository.java
+│   │   │   ├── model/                # Domain Entities
+│   │   │   │   └── Order.java
+│   │   │   ├── dto/                  # Data Transfer Objects
+│   │   │   │   ├── OrderDTO.java
+│   │   │   │   └── CreateOrderRequest.java
+│   │   │   ├── exception/            # Custom Exceptions
+│   │   │   │   ├── ResourceNotFoundException.java
+│   │   │   │   ├── ErrorResponse.java
+│   │   │   │   └── GlobalExceptionHandler.java
+│   │   │   ├── config/               # Configuration Classes
+│   │   │   │   ├── ApplicationConfig.java
+│   │   │   │   └── OpenApiConfig.java
+│   │   │   └── OrderServiceApplication.java  # Main Application Class
+│   │   └── resources/
+│   │       ├── application.yml       # Dev Configuration
+│   │       └── application-prod.yml  # Prod Configuration
+│   └── test/
+│       └── java/com/microservice/order/
+│           └── OrderServiceTest.java
+├── pom.xml                           # Maven Dependencies
+├── Dockerfile                        # Container Configuration
+├── docker-compose.yml                # Multi-container Setup
+├── README.md                         # Project Documentation
+├── DEVELOPMENT.md                    # Development Guide
+└── PROJECT_STRUCTURE.txt             # This File
+
+## Architecture
+
+### Layered Architecture
+```
+Request → Controller → Service → Repository → Database
+  ↓         ↓          ↓         ↓            ↓
+ REST      @Tag      Business  JPA         H2/MySQL
+Endpoint   @Operation Logic    Interface    
+```
+
+### Key Components
+
+1. **Controller** (OrderController.java)
+   - Handles REST endpoints
+   - Swagger annotations for API docs
+   - Request validation & response mapping
+
+2. **Service** (OrderService.java)
+   - Business logic implementation
+   - Order processing & validation
+   - Transaction management
+
+3. **Repository** (OrderRepository.java)
+   - Data access abstraction
+   - Custom queries
+   - JPA interface implementation
+
+4. **Model** (Order.java)
+   - JPA entity
+   - Database table mapping
+   - Domain model
+
+5. **DTOs**
+   - OrderDTO: API response model
+   - CreateOrderRequest: API request model
+
+6. **Exception Handling**
+   - GlobalExceptionHandler: Centralized error handling
+   - ResourceNotFoundException: Custom exception
+   - ErrorResponse: Standardized error response
+
+## Technology Stack
+
+- **Framework**: Spring Boot 3.2
+- **Language**: Java 17
+- **Build**: Maven 3.8+
+- **Database**: H2 (dev) / MySQL (prod)
+- **ORM**: Hibernate/JPA
+- **API Docs**: SpringDoc-OpenAPI 2.0 (Swagger)
+- **Utilities**: Lombok, SLF4J
+- **Testing**: JUnit 5, Mockito
+- **Container**: Docker & Docker Compose
+
+## File Descriptions
+
+### Java Source Files
+
+| File | Purpose |
+|------|---------|
+| OrderServiceApplication.java | Spring Boot entry point |
+| OrderController.java | REST API endpoints with Swagger annotations |
+| OrderService.java | Business logic and order processing |
+| OrderRepository.java | Database queries and JPA |
+| Order.java | Entity model with JPA annotations |
+| OrderDTO.java | API response model |
+| CreateOrderRequest.java | API request model |
+| GlobalExceptionHandler.java | Centralized exception handling |
+| ResourceNotFoundException.java | Custom exception for missing resources |
+| ErrorResponse.java | Standard error response structure |
+| ApplicationConfig.java | Spring configuration beans |
+| OpenApiConfig.java | Swagger/OpenAPI configuration |
+
+### Configuration Files
+
+| File | Purpose |
+|------|---------|
+| pom.xml | Maven dependencies and build config |
+| application.yml | Development environment settings |
+| application-prod.yml | Production environment settings |
+| Dockerfile | Container image specification |
+| docker-compose.yml | Multi-container orchestration |
+
+### Documentation
+
+| File | Purpose |
+|------|---------|
+| README.md | Project overview and quick start |
+| DEVELOPMENT.md | Development setup and guidelines |
+| PROJECT_STRUCTURE.txt | This file - directory layout |
