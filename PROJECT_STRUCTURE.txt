@@ -1,0 +1,52 @@
+.
+├── README.md                           # Project overview
+├── DEVELOPMENT.md                      # Development guide and troubleshooting
+├── .gitignore                          # Git ignore rules
+│
+├── product-service/                    # Product microservice
+│   ├── README.md
+│   ├── DEVELOPMENT.md
+│   ├── pom.xml                         # Maven build configuration
+│   ├── Dockerfile                      # Docker image configuration
+│   ├── docker-compose.yml              # Docker services
+│   │
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/microservice/product/
+│   │   │   │   ├── ProductServiceApplication.java  # Main entry point
+│   │   │   │   │
+│   │   │   │   ├── controller/
+│   │   │   │   │   └── ProductController.java      # REST endpoints
+│   │   │   │   │
+│   │   │   │   ├── service/
+│   │   │   │   │   └── ProductService.java         # Business logic
+│   │   │   │   │
+│   │   │   │   ├── repository/
+│   │   │   │   │   └── ProductRepository.java      # Data access
+│   │   │   │   │
+│   │   │   │   ├── model/
+│   │   │   │   │   └── Product.java                # JPA entity
+│   │   │   │   │
+│   │   │   │   ├── dto/
+│   │   │   │   │   └── ProductDTO.java             # Response DTO
+│   │   │   │   │
+│   │   │   │   ├── config/
+│   │   │   │   │   └── ApplicationConfig.java      # Spring beans
+│   │   │   │   │
+│   │   │   │   └── exception/
+│   │   │   │       ├── ResourceNotFoundException.java
+│   │   │   │       └── GlobalExceptionHandler.java
+│   │   │   │
+│   │   │   └── resources/
+│   │   │       ├── application.yml                 # Development config
+│   │   │       └── application-prod.yml            # Production config
+│   │   │
+│   │   └── test/
+│   │       └── java/com/microservice/product/
+│   │
+│   └── target/                         # Build output (generated)
+│       └── *.jar                       # Compiled JAR
+│
+└── .github/                            # GitHub configuration
+    └── skills/                         # Custom skills and agents
+

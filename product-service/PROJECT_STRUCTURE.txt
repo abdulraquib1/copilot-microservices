@@ -1,0 +1,300 @@
+Product Service - Project Structure
+===================================
+
+PROJECT ROOT: product-service/
+
+DIRECTORY TREE:
+===============
+
+product-service/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/microservice/product/
+│   │   │       ├── ProductServiceApplication.java
+│   │   │       │   └── Main Spring Boot entry point
+│   │   │       │
+│   │   │       ├── config/
+│   │   │       │   └── ApplicationConfig.java
+│   │   │       │       └── Spring configuration beans
+│   │   │       │
+│   │   │       ├── controller/
+│   │   │       │   └── ProductController.java
+│   │   │       │       └── REST API endpoints
+│   │   │       │           - POST /api/v1/products
+│   │   │       │           - GET /api/v1/products
+│   │   │       │           - GET /api/v1/products/{id}
+│   │   │       │           - PUT /api/v1/products/{id}
+│   │   │       │           - DELETE /api/v1/products/{id}
+│   │   │       │           - GET /api/v1/products?category=...
+│   │   │       │           - GET /api/v1/products/{id}/stock-available
+│   │   │       │           - PATCH /api/v1/products/{id}/stock
+│   │   │       │
+│   │   │       ├── service/
+│   │   │       │   └── ProductService.java
+│   │   │       │       └── Business logic layer
+│   │   │       │           - CRUD operations
+│   │   │       │           - Stock management
+│   │   │       │           - Data transformation
+│   │   │       │           - Transactional operations
+│   │   │       │
+│   │   │       ├── repository/
+│   │   │       │   └── ProductRepository.java
+│   │   │       │       └── Data access layer (JPA)
+│   │   │       │           - Database queries
+│   │   │       │           - Custom JPQL queries
+│   │   │       │           - Pagination support
+│   │   │       │
+│   │   │       ├── model/
+│   │   │       │   └── Product.java
+│   │   │       │       └── JPA Entity
+│   │   │       │           - @Entity annotation
+│   │   │       │           - Lifecycle callbacks
+│   │   │       │           - Database mapping
+│   │   │       │
+│   │   │       ├── dto/
+│   │   │       │   ├── ProductDTO.java
+│   │   │       │   │   └── Response DTO for product data
+│   │   │       │   └── CreateProductRequest.java
+│   │   │       │       └── Request DTO with validation
+│   │   │       │
+│   │   │       └── exception/
+│   │   │           ├── ResourceNotFoundException.java
+│   │   │           │   └── Custom exception for not found
+│   │   │           ├── GlobalExceptionHandler.java
+│   │   │           │   └── Centralized exception handling
+│   │   │           └── ErrorResponse.java
+│   │   │               └── Standard error response model
+│   │   │
+│   │   └── resources/
+│   │       ├── application.yml
+│   │       │   └── Development configuration (H2)
+│   │       └── application-prod.yml
+│   │           └── Production configuration (MySQL)
+│   │
+│   └── test/
+│       └── java/
+│           └── com/microservice/product/
+│               └── ProductServiceTest.java
+│                   └── Unit tests for service layer
+│                       - Create, read, update, delete tests
+│                       - Stock management tests
+│                       - Error scenario tests
+│
+├── pom.xml
+│   └── Maven project configuration
+│       - Dependencies: Spring Boot, MySQL, H2, Lombok, JUnit 5
+│       - Build plugins: spring-boot-maven-plugin
+│       - Test plugins: maven-surefire-plugin
+│
+├── Dockerfile
+│   └── Container image definition
+│       - Base: eclipse-temurin:17-jdk-alpine
+│       - JAR location: target/product-service-1.0.0.jar
+│       - Port: 8080
+│       - Profile: prod (production)
+│
+├── docker-compose.yml
+│   └── Multi-container orchestration
+│       - MySQL service (8.0)
+│       - Product Service
+│       - Network: product-network
+│       - Health checks included
+│
+├── README.md
+│   └── Comprehensive documentation
+│       - Overview and features
+│       - Quick start guide
+│       - API documentation
+│       - Deployment instructions
+│       - Troubleshooting
+│
+├── DEVELOPMENT.md
+│   └── Developer guide
+│       - Environment setup
+│       - Building and running
+│       - Testing procedures
+│       - Code structure explanation
+│       - Adding new features
+│       - Debugging tips
+│       - Deployment checklist
+│
+└── PROJECT_STRUCTURE.txt
+    └── This file
+
+
+KEY FILES DESCRIPTION:
+======================
+
+APPLICATION ENTRY POINT:
+- ProductServiceApplication.java: Main class with @SpringBootApplication
+
+LAYERED ARCHITECTURE:
+
+1. Controller Layer (ProductController.java)
+   - Handles HTTP requests/responses
+   - Route mapping and request validation
+   - Delegates to service layer
+
+2. Service Layer (ProductService.java)
+   - Contains business logic
+   - Data transformation (entity ↔ DTO)
+   - Transaction management
+   - Stock calculations
+
+3. Repository Layer (ProductRepository.java)
+   - Database operations via Spring Data JPA
+   - Custom query definitions
+   - Pagination and filtering
+
+4. Model Layer (Product.java)
+   - JPA entity representing database table
+   - Column mappings and relationships
+   - Lifecycle callbacks for audit fields
+
+5. Data Transfer Layer (ProductDTO, CreateProductRequest)
+   - Separate request/response models
+   - Input validation annotations
+   - Decoupled from entity model
+
+6. Exception Handling (GlobalExceptionHandler, ResourceNotFoundException)
+   - Centralized error handling
+   - Consistent error response format
+   - Status code mapping
+
+
+CONFIGURATION:
+
+Development Profile (application.yml):
+- Database: H2 in-memory
+- JPA: auto-creates schema
+- Logging: DEBUG for product package
+- H2 Console: enabled
+- Port: 8080
+
+Production Profile (application-prod.yml):
+- Database: MySQL with environment variables
+- JPA: validates schema only
+- Logging: INFO level
+- Connection pooling: HikariCP (10 max)
+- Port: configurable
+
+
+TESTING:
+
+ProductServiceTest.java:
+- Tests all CRUD operations
+- Tests business logic (stock management)
+- Tests error scenarios
+- Uses Mockito for dependencies
+- Uses JUnit 5 assertions
+
+
+CONTAINERIZATION:
+
+Dockerfile:
+- Multi-stage build optimized
+- Alpine Linux for smaller image
+- Runs with production profile
+- Exposes port 8080
+
+docker-compose.yml:
+- MySQL 8.0 service with health checks
+- Product Service with dependency
+- Named volume for MySQL persistence
+- Bridge network for inter-service communication
+- Auto-wait for MySQL before starting service
+
+
+DATABASE SCHEMA (Auto-generated by Hibernate):
+
+products table:
+- id (BIGINT, PK, Auto-increment)
+- name (VARCHAR(255), NOT NULL)
+- description (VARCHAR(1000))
+- price (DECIMAL(10,2), NOT NULL)
+- quantity (INT, NOT NULL)
+- sku (VARCHAR(100), NOT NULL, UNIQUE)
+- category (VARCHAR(100), NOT NULL)
+- is_active (BOOLEAN, NOT NULL, default=true)
+- created_at (TIMESTAMP, NOT NULL)
+- updated_at (TIMESTAMP)
+
+Indexes:
+- PK on id
+- UNIQUE on sku
+- INDEX on category
+- INDEX on is_active
+
+
+BUILD ARTIFACTS:
+
+target/ directory:
+- product-service-1.0.0.jar: Executable JAR
+- classes/: Compiled classes
+- surefire-reports/: Test reports
+- generated-sources/: Annotation processors
+- jacoco/: Code coverage (if using coverage)
+
+
+DEPENDENCIES SUMMARY:
+
+Runtime:
+- spring-boot-starter-web
+- spring-boot-starter-data-jpa
+- mysql-connector-j (production driver)
+- lombok (code generation)
+
+Development:
+- spring-boot-starter-test
+- junit-jupiter
+- mockito
+
+Database:
+- h2 (development/testing)
+- mysql-connector-j (production)
+
+
+LOGGING LOCATIONS:
+
+Application logs:
+- Console: Configured in application.yml
+- File: Can be configured for production
+- Level: DEBUG (dev), INFO (prod)
+- Package: com.microservice.product
+
+
+RUNTIME DIRECTORIES:
+
+When running:
+- target/: Build artifacts
+- Maven cache: ~/.m2/repository (Unix/Mac) or %USERPROFILE%\.m2\repository (Windows)
+- Logs: Console output + optional file (configurable)
+
+
+ENVIRONMENT SETUP:
+
+For production deployment, set:
+- DB_HOST: MySQL server hostname
+- DB_PORT: MySQL port (default 3306)
+- DB_NAME: Database name
+- DB_USERNAME: Database user
+- DB_PASSWORD: Database password
+- SERVER_PORT: Application port (default 8080)
+
+
+DEVELOPMENT WORKFLOW:
+
+1. Edit source files in src/main/java/
+2. Run: mvn clean package
+3. Test: mvn test
+4. Run locally: java -jar target/product-service-1.0.0.jar
+5. Docker: docker-compose up --build
+
+
+===================================
+Last Updated: 2026-05-15
+Spring Boot Version: 3.2.0
+Java Version: 17
+===================================
